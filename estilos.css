@@ -205,6 +205,26 @@ code {
 .aviso p { color: var(--texto-suave); max-width: 50em; }
 .letra-chica { font-size: .88rem; margin: 0; }
 
+/* Video animado */
+.video-bloque { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
+.video-texto p { color: var(--texto-suave); }
+.video-texto .antetitulo { color: var(--acento); opacity: 1; }
+.video-movil { width: min(300px, 100%); justify-self: center; box-shadow: var(--sombra); }
+.movil video { display: block; width: 100%; aspect-ratio: 9 / 16; height: auto; border-radius: 27px; background: #0B141A; }
+.ventajas { list-style: none; padding: 0; margin: 20px 0; }
+.ventajas li { position: relative; padding-left: 32px; margin-bottom: 12px; }
+.ventajas li::before {
+  content: ""; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--acento-fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23052E16' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* Plantillas */
+.plantillas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 32px; }
+.categoria { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 22px; }
+.categoria h3 { font-size: 1.02rem; margin: 0 0 12px; }
+.categoria ul { list-style: none; padding: 0; margin: 0; }
+.categoria li { padding: 7px 0; border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: .95rem; }
+
 /* Instalar */
 .instalar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
 .lista-pasos { counter-reset: paso; list-style: none; padding: 0; margin: 20px 0 28px; }
@@ -244,6 +264,8 @@ details p { color: var(--texto-suave); padding-bottom: 6px; }
   .hero-movil .movil { width: 200px; right: 45%; bottom: -80px; }
   .hero-movil .movil-atras { right: 8%; bottom: -50px; }
   .instalar { grid-template-columns: 1fr; }
+  .video-bloque { grid-template-columns: 1fr; gap: 36px; }
+  .plantillas { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* Móvil */
@@ -258,6 +280,8 @@ details p { color: var(--texto-suave); padding-bottom: 6px; }
   .hero-movil .movil { width: 170px; right: 42%; }
   .hero-movil .movil-atras { right: 4%; }
   .carrusel figure { flex-basis: 200px; }
+  .plantillas { grid-template-columns: 1fr; }
+  .video-movil { width: min(260px, 100%); }
   .paquete { grid-template-columns: 1fr; gap: 20px; }
   .paquete-icono svg { width: 84px; height: 84px; padding: 18px; border-radius: 24px; }
   .privacidad, .aviso { flex-direction: column; gap: 16px; }

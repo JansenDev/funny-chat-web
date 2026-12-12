@@ -23,3 +23,8 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accep
     if (apk) document.querySelectorAll("[data-descarga]").forEach((a) => { a.href = apk.browser_download_url; });
   })
   .catch(() => {});
+
+// Con «reducir movimiento» activado, el video de muestra no arranca solo: se puede reproducir a mano.
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+}
